@@ -88,3 +88,46 @@ Vị trí trên phổ tự trị: **A** — In-line Copilot / User-led · **B** 
 - **Option A khác Option C ở chỗ:** ở A, mọi cập nhật trên bảng việc đều do người theo dõi tự tay làm sau khi tự đọc nguồn; ở C, phần lớn cập nhật do AI làm mà người theo dõi không cần đọc nguồn, và AI là bên quyết định mục nào đủ rõ để tự ghi.
 
 **🚪 Gate 2:** Cả ba phục vụ cùng nhóm phó, cùng nhiệm vụ xác định người nhận và hạn giao sơ đồ Use Case, cùng đích đến (bảng việc phản ánh đúng trạng thái). Ba option khác nhau ở **ai kết luận ai đã nhận việc** và **ai được ghi vào bảng việc** (người theo dõi / AI đề xuất, người duyệt / AI tự ghi phần rõ, người xử lý phần mơ hồ), không khác nhau ở màu sắc hay câu chữ.
+
+## Chặng 3 — Human–AI Decision Table
+
+Điền theo hành vi của từng prototype tại bước cập nhật bảng việc.
+
+| Quyết định thiết kế | A · Người tự điền | B · Người duyệt đề xuất | C · AI tự cập nhật |
+| --- | --- | --- | --- |
+| Expectation · Người dùng biết AI làm được gì và giới hạn ở đâu qua chi tiết nào? | … | … | … |
+| Agency · Ai đề xuất, ai quyết định và khi nào bảng việc thay đổi? | … | … | … |
+| Evidence · Người dùng xem nguồn ở đâu và nhận biết hạn giao còn mơ hồ bằng cách nào? | … | … | … |
+| Recovery · Khi bảng ghi sai người nhận hoặc hạn giao, người dùng sửa bằng cách nào? | … | … | … |
+
+## Chặng 4 — Ba micro-prototype
+
+Mở tệp HTML của từng option bằng trình duyệt sau khi tải repo.
+
+| Prototype | Người phụ trách | Thao tác chính |
+| --- | --- | --- |
+| [Option A](Option-A-prototype/index.html) | Quân | Tìm trong biên bản và chat, tự điền người nhận và hạn. |
+| [Option B](Option-B-prototype/index.html) | Bình | Kiểm tra nguồn rồi chấp nhận, sửa hoặc bỏ đề xuất của AI. |
+| [Option C](Option-C-prototype/index.html) | Ba | Xem phần AI đã ghi, xử lý mục mơ hồ và hoàn tác khi cần. |
+
+## Chặng 5 — Chuẩn bị kiểm thử
+
+> Bạn là nhóm phó và cần sơ đồ Use Case để viết tiếp đặc tả. Hãy xác định ai đã nhận vẽ sơ đồ và hạn bàn giao. Nếu thông tin chưa được chốt, hãy ghi lại trạng thái hiện tại vào bảng việc của nhóm.
+
+Mỗi tester làm cùng nhiệm vụ trên cả ba option. Câu hỏi mở đầu, thứ tự thử đề xuất và các điểm cần quan sát nằm trong [kịch bản điều phối](interview/test-script.md).
+
+## Chặng 6 — Kết quả kiểm thử
+
+Mỗi thành viên điền phiếu của mình sau phiên thử. Ghi thứ tự thực tế và một bằng chứng cụ thể cho lựa chọn của tester.
+
+| Phiếu cá nhân | Thứ tự đã thử | Option được chọn | Hành vi hoặc lời nói giải thích sự đánh đổi |
+| --- | --- | --- | --- |
+| [T1 · Nguyễn Minh Quân](interview/feedback-Quan.md) | … | … | … |
+| [T2 · Đỗ Thị Thanh Bình](interview/feedback-Binh.md) | … | … | … |
+| [T3 · Nguyễn Văn Ba](interview/feedback-Ba.md) | … | … | … |
+
+Sau khi đối chiếu ba phiếu trong [bảng tổng hợp nhóm](interview/group-feedback-synthesis.md), ghi kết luận chung dưới đây.
+
+- **Điểm lặp hoặc mâu thuẫn** · [Tester nào gặp tình huống nào? Hành vi giống hoặc khác nhau ở đâu?]
+- **Next Change** · [Chốt đúng một thay đổi. Ghi rõ option, bước cần sửa và hành vi ở phiên nào dẫn đến quyết định.]
+- **Still Unproven** · [Ghi một câu hỏi quan trọng mà ba phiên thử vẫn chưa trả lời.]
