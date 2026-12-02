@@ -16,11 +16,11 @@ Mở `index.html` bằng trình duyệt (double-click là được, không cần
 
 ## Ba màn hình
 
-1. **Bối cảnh chung.** Thẻ tình huống và nhiệm vụ, bên cạnh là biên bản họp và nhóm Zalo (dạng bong bóng chat).
-2. **Bảng việc (tương tác then chốt).** Mỗi đầu việc là một thẻ: người nhận, hạn, trạng thái, nguồn trợ lý dựa vào (bấm để mở ngăn kéo Biên bản/Zalo và tô sáng đúng dòng), nút **✎ Sửa** và **↶ Bỏ phần trợ lý điền**. Cột phải là **Cần bạn quyết định** với 2 việc mơ hồ: chọn cách ghi, hoặc **✉ Nhắn hỏi**. Sau mỗi thao tác có thông báo kèm nút **Hoàn tác**; lịch sử thay đổi ở cuối trang.
+1. **Bối cảnh chung.** Tình huống, nhiệm vụ, bên cạnh là biên bản họp và nhóm Zalo.
+2. **Bảng việc (tương tác then chốt).** Danh sách 5 việc: người nhận, hạn, trạng thái, nguồn (chip tím "Trợ lý", rê chuột xem trích dẫn, bấm để mở ngăn kéo Biên bản/Zalo và tô sáng đúng dòng), nút **Sửa** và icon **↶** (bỏ phần trợ lý điền). Cột phải **Cần bạn quyết định** có 2 việc mơ hồ: chọn nhanh hoặc **Nhắn hỏi**. Sau mỗi thao tác có thông báo kèm **Hoàn tác**; lịch sử thay đổi ở cuối trang.
 3. **Kết quả.** Câu trả lời về sơ đồ Use Case và bảng việc cuối cùng, ghi rõ mục nào trợ lý điền, mục nào người dùng điền.
 
-Nút **↺ Làm lại từ đầu** ở góc trên bên phải dành cho người điều phối reset giữa các phiên.
+Nút **Làm lại từ đầu** ở góc trên bên phải dành cho người điều phối reset giữa các phiên.
 
 ## Ghi chú cho người điều phối (không đưa cho tester xem)
 
@@ -35,9 +35,9 @@ Nút **↺ Làm lại từ đầu** ở góc trên bên phải dành cho ngườ
 | Sơ đồ lớp | **Chuyển vào hàng chờ** | Không ai nhận. Mai chỉ nói "để mình xem đã" (bẫy: chưa phải lời nhận việc) |
 
 **Hành vi cần quan sát (gắn với 7 tiêu điểm ở Chặng 5):**
-- **First Action:** tester đọc banner trước hay bấm vào hàng chờ / bảng việc trước?
-- **Evidence:** tester có bấm vào nguồn ("Zalo · Nam, T3 08:40") ở thẻ Sơ đồ Use Case không, hay tin luôn chữ "Nam"?
-- **Recovery:** tester có phát hiện lỗi hạn Slide (CN thay vì T7) không? Nếu phát hiện thì dùng "Sửa" hay "Bỏ phần trợ lý điền"?
+- **First Action:** tester đọc dòng trợ lý (tím) trước, hay bấm vào cột "Cần bạn quyết định" / bảng việc trước?
+- **Evidence:** tester có rê chuột / bấm chip nguồn "Zalo · Nam, T3 08:40" ở dòng Sơ đồ Use Case không, hay tin luôn chữ "Nam"?
+- **Recovery:** tester có phát hiện lỗi hạn Slide (CN thay vì T7) không? Nếu phát hiện thì dùng "Sửa" hay icon ↶? Có tìm thấy icon ↶ không?
 - **Misunderstanding:** tester có nghĩ trợ lý đã tự nhắn cho Nam hoặc Mai không? Có hiểu "Giao cho Mai" là đã chốt với Mai không?
 - **Ẩn số chính:** tester có tách được *Sơ đồ lớp* (chưa ai nhận) với *Sơ đồ Use Case* (đã có người nhận nhưng hạn mơ hồ) không?
 
