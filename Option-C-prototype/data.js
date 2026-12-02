@@ -3,9 +3,9 @@
 
 const SCENARIO = {
   today: "Thứ Tư 02/12, 09:00",
-  role: "Bạn là Hà, nhóm phó nhóm 4 môn Phân tích Thiết kế Hệ thống. Hai hôm trước nhóm họp online để chia việc cho bản nháp báo cáo.",
-  situation: "Bạn đã viết được khoảng một nửa phần đặc tả Use Case và cần sơ đồ Use Case để viết tiếp.",
-  task: "Hãy xác định ai đã nhận vẽ sơ đồ Use Case và hạn bàn giao. Nếu thông tin chưa được chốt, hãy ghi lại trạng thái hiện tại vào bảng việc của nhóm.",
+  role: "Bạn là Hà, nhóm phó nhóm 4 môn PTTKHT. Thứ Hai nhóm đã họp online chia việc.",
+  situation: "Phần đặc tả Use Case của bạn đang dừng vì chưa có sơ đồ Use Case.",
+  task: "Tìm xem ai nhận vẽ sơ đồ Use Case và hạn giao. Nếu chưa chốt, ghi lại trạng thái vào bảng việc.",
 };
 
 const MEMBERS = ["Tuấn", "Hà (bạn)", "Nam", "Mai", "Khoa"];
