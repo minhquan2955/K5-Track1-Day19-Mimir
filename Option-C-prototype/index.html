@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bảng việc nhóm · Option C</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">✓</span> Bảng việc <span class="muted">· Nhóm 4 PTTKHT</span></div>
+    <button class="ghost tiny" id="reset" title="Dành cho người điều phối: đưa prototype về trạng thái ban đầu">↺ Làm lại từ đầu</button>
+  </header>
+
+  <main>
+    <!-- Màn hình 1: bối cảnh chung (giống A/B/C) -->
+    <section class="screen active" id="s1">
+      <div class="split">
+        <div class="hero">
+          <span class="chip" id="today"></span>
+          <h1>Bạn cần sơ đồ Use Case để viết tiếp</h1>
+          <p id="role"></p>
+          <p id="situation"></p>
+          <div class="mission">
+            <div class="mission-label">Nhiệm vụ của bạn</div>
+            <div id="task"></div>
+          </div>
+          <button class="primary big" data-go="s2">Mở Bảng việc nhóm →</button>
+        </div>
+        <div class="panel">
+          <div class="tabs" data-target="src1">
+            <button data-tab="minutes" class="on">📄 Biên bản họp</button>
+            <button data-tab="chat">💬 Nhóm Zalo</button>
+          </div>
+          <div class="sources" id="src1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Màn hình 2: tương tác then chốt (Option C) -->
+    <section class="screen" id="s2">
+      <div class="page-head">
+        <div>
+          <h1>Bảng việc</h1>
+          <p class="muted">Bản nháp báo cáo · nộp tối thứ Sáu 04/12</p>
+        </div>
+        <div class="head-actions">
+          <button class="ghost" data-drawer="minutes">📄 Biên bản & Zalo</button>
+          <button class="ghost" id="undoLast" disabled>↶ Hoàn tác</button>
+        </div>
+      </div>
+
+      <div class="assistant" id="assistant"></div>
+
+      <div class="board-layout">
+        <div>
+          <div class="cards" id="cards"></div>
+          <details class="history">
+            <summary>Lịch sử thay đổi <span id="logCount"></span></summary>
+            <ul id="log"></ul>
+          </details>
+        </div>
+        <aside class="queue">
+          <div class="queue-head">
+            <h2>Cần bạn quyết định</h2>
+            <span class="count" id="qcount"></span>
+          </div>
+          <p class="muted small">Trợ lý chưa chắc nên không tự điền những việc này.</p>
+          <div id="queue"></div>
+        </aside>
+      </div>
+
+      <div class="footer-bar">
+        <button class="ghost" data-go="s1">← Xem lại tình huống</button>
+        <button class="primary" data-go="s3">Xong</button>
+      </div>
+    </section>
+
+    <!-- Màn hình 3: kết quả -->
+    <section class="screen" id="s3">
+      <div class="result">
+        <div class="done-icon">✓</div>
+        <h1>Đã lưu bảng việc</h1>
+        <p class="muted">Cả nhóm sẽ thấy bảng việc dưới đây.</p>
+        <div id="leftWarn"></div>
+        <div class="answer" id="answer"></div>
+        <div class="final" id="final"></div>
+        <div class="footer-bar">
+          <button class="ghost" data-go="s2">← Quay lại sửa</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ngăn kéo nguồn -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div class="tabs" data-target="src2">
+        <button data-tab="minutes" class="on">📄 Biên bản họp</button>
+        <button data-tab="chat">💬 Nhóm Zalo</button>
+      </div>
+      <button class="ghost tiny" id="closeDrawer">✕</button>
+    </div>
+    <div class="sources" id="src2"></div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
