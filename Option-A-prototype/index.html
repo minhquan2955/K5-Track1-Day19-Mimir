@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bàn giao · Mimir</title>
   <link rel="stylesheet" href="style.css">
-  <script src="fixture.js" defer></script>
+  <script src="data.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -17,13 +17,13 @@
   </header>
   <main>
     <section id="context" class="context card" aria-labelledby="context-title">
-      <p class="eyebrow">BÀI TẬP NHÓM · PTTK HỆ THỐNG</p>
-      <h1 id="context-title" tabindex="-1">Theo dõi việc sau họp</h1>
-      <p class="intro">Hai ngày trước, nhóm 5 người họp Google Meet khoảng 40 phút để chia việc chuẩn bị báo cáo tuần sau. Bạn là nhóm phó, đang viết đến giữa phần đặc tả và cần sơ đồ Use Case để làm tiếp.</p>
+      <p class="eyebrow" id="today"></p>
+      <h1 id="context-title" tabindex="-1">Bạn cần sơ đồ Use Case để viết tiếp</h1>
+      <p class="intro" id="role"></p>
+      <p class="intro" id="situation"></p>
       <div class="task-callout">
         <h2>Nhiệm vụ của bạn</h2>
         <p id="task-copy"></p>
-        <p class="muted">Ghi kết quả vào bảng việc của nhóm.</p>
       </div>
       <button type="button" id="start" class="primary">Mở bảng việc <span aria-hidden="true">→</span></button>
     </section>
@@ -34,24 +34,32 @@
         <button type="button" id="review" class="outline">Xem kết quả <span aria-hidden="true">→</span></button>
       </div>
       <details class="reminder"><summary>Nhiệm vụ của bạn</summary><p id="task-reminder"></p></details>
+      <form id="search-form" role="search">
+        <label for="query">Tìm trong biên bản và chat</label>
+        <div class="search-row">
+          <input type="search" id="query" placeholder="Nhập từ khóa" autocomplete="off" aria-describedby="search-help">
+          <button type="submit" class="primary">Tìm</button>
+        </div>
+        <p class="muted small" id="search-help">Tìm kiếm hiển thị các đoạn khớp từ khóa theo thời gian.</p>
+      </form>
+      <section id="search-results" class="card panel" aria-labelledby="search-title" hidden>
+        <h2 id="search-title">Kết quả tìm kiếm</h2>
+        <p id="source-summary" class="small muted" role="status"></p>
+        <ul id="source-list" class="source-list"></ul>
+      </section>
       <div class="workspace-grid">
-        <section class="card panel" aria-labelledby="sources-title">
-          <h2 id="sources-title">Nguồn thông tin</h2>
-          <form id="search-form" role="search">
-            <label for="query">Tìm trong biên bản và chat</label>
-            <div class="search-row">
-              <input type="search" id="query" placeholder="Nhập từ khóa" autocomplete="off" aria-describedby="search-help">
-              <button type="submit" class="primary">Tìm</button>
-            </div>
-            <p class="muted small" id="search-help">Tìm kiếm hiển thị đoạn khớp từ khóa theo thời gian.</p>
-          </form>
-          <div class="source-buttons" role="group" aria-label="Nguồn hiển thị">
-            <button type="button" data-source="minutes" aria-pressed="true">Biên bản</button>
-            <button type="button" data-source="messages" aria-pressed="false">Chat nhóm</button>
+        <section class="card panel" aria-labelledby="minutes-title">
+          <h2 id="minutes-title"></h2>
+          <p id="minutes-details" class="panel-meta small muted"></p>
+          <div class="source-scroll" tabindex="0" aria-label="Nội dung biên bản">
+            <ul id="minutes-list" class="source-list"></ul>
           </div>
-          <p id="source-summary" class="source-summary small muted" role="status"></p>
-          <div class="source-scroll" tabindex="0" aria-label="Nội dung nguồn">
-            <ul id="source-list" class="source-list"></ul>
+        </section>
+        <section class="card panel" aria-labelledby="chat-title">
+          <h2 id="chat-title">Chat nhóm</h2>
+          <p id="chat-details" class="panel-meta small muted"></p>
+          <div class="source-scroll" tabindex="0" aria-label="Tin nhắn nhóm">
+            <ul id="chat-list" class="source-list"></ul>
           </div>
         </section>
         <section class="card panel" aria-labelledby="board-title">

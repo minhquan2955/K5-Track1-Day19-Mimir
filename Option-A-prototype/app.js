@@ -1,17 +1,23 @@
 'use strict';
 
 const byId = (id) => document.getElementById(id);
-const sources = {
-  minutes: { name: 'Biên bản', entries: fixture.minutes },
-  messages: { name: 'Chat nhóm', entries: fixture.messages },
+const taskNames = TASKS.map(({ name }) => name);
+const minutes = [...MINUTES.items, { id: 'minutes-footer', text: MINUTES.footer }];
+const chat = CHAT.days.flatMap(({ day, messages }) => messages.map((message) => ({ ...message, day })));
+const relatedChat = {
+  m1: ['c11'],
+  m2: ['c6', 'c7'],
+  m4: ['c12'],
+  m5: ['c15', 'c16'],
 };
-const sourceButtons = document.querySelectorAll('[data-source]');
+const citedMessageIds = new Set(Object.values(relatedChat).flat());
+const minutesList = byId('minutes-list');
+const chatList = byId('chat-list');
 const sourceList = byId('source-list');
 const queryInput = byId('query');
 const board = byId('board');
 const resultRows = byId('result-rows');
 let records = new Map();
-let selectedSource = 'minutes';
 let editing = null;
 
 function element(tag, content, className) {
@@ -35,31 +41,62 @@ function normalize(text) {
     .replace(/\p{Diacritic}/gu, '').replaceAll('đ', 'd').trim();
 }
 
-function renderSources(query = '') {
+function sourceLink(id, label, className) {
+  const link = element('button', label, className);
+  link.type = 'button';
+  link.addEventListener('click', () => {
+    document.querySelector('.source-target')?.classList.remove('source-target');
+    const target = byId('source-' + id);
+    target.classList.add('source-target');
+    target.scrollIntoView({ block: 'nearest' });
+    target.focus({ preventScroll: true });
+  });
+  return link;
+}
+
+function sourceItem(entry, searchResult = false) {
+  const { id, day, time, from, text } = entry;
+  const item = element('li', '');
+  const cited = !searchResult && citedMessageIds.has(id);
+  if (!searchResult) {
+    item.id = 'source-' + id;
+    item.tabIndex = -1;
+  }
+  if (cited) item.classList.add('cited-message');
+  if (from || searchResult) {
+    const meta = element('div', '', 'source-meta');
+    if (from) meta.append(element('strong', from), element('span', day + ' · ' + time));
+    if (cited) meta.append(element('span', 'Được trích dẫn', 'citation-badge'));
+    if (searchResult) meta.append(sourceLink(id, from ? 'Xem trong chat nhóm' : 'Xem trong biên bản', 'source-link'));
+    item.append(meta);
+  }
+  item.append(element('p', text));
+  return item;
+}
+
+function renderMinutesItem(entry) {
+  const item = sourceItem(entry);
+  const citations = relatedChat[entry.id];
+  if (!citations) return item;
+
+  const block = element('div', '', 'citations');
+  block.append(element('p', 'Chat sau họp', 'source-meta'));
+  for (const id of citations) {
+    const { from, day, time, text } = chat.find((message) => message.id === id);
+    block.append(sourceLink(id, from + ' · ' + day + ' · ' + time + ' · “' + text + '”', 'citation'));
+  }
+  item.append(block);
+  return item;
+}
+
+function renderSearch(query = '') {
   const keyword = normalize(query);
-  for (const button of sourceButtons) {
-    button.setAttribute('aria-pressed', !keyword && button.dataset.source === selectedSource);
-  }
-
-  // The fixture stores the meeting and subsequent chat in chronological order.
-  const activeSources = keyword ? Object.values(sources) : [sources[selectedSource]];
-  const items = [];
-  for (const source of activeSources) {
-    for (const [time, name, quote] of source.entries) {
-      if (keyword && !normalize(quote).includes(keyword)) continue;
-      const item = element('li', '');
-      const meta = element('div', '', 'source-meta');
-      meta.append(element('strong', name), element('span', time), element('span', source.name));
-      item.append(meta, element('p', quote));
-      items.push(item);
-    }
-  }
-
-  byId('source-summary').textContent = keyword
-    ? (items.length ? items.length + ' kết quả cho “' + query + '”' : 'Không tìm thấy đoạn khớp. Thử từ khóa khác hoặc mở một nguồn.')
-    : sources[selectedSource].name + ' · ' + items.length + ' mục';
-  sourceList.replaceChildren(...items);
-  sourceList.parentElement.scrollTop = 0;
+  byId('search-results').hidden = !keyword;
+  const matches = keyword ? [...minutes, ...chat].filter(({ text }) => normalize(text).includes(keyword)) : [];
+  byId('source-summary').textContent = matches.length
+    ? matches.length + ' kết quả cho “' + query + '”'
+    : 'Không tìm thấy đoạn khớp.';
+  sourceList.replaceChildren(...matches.map((entry) => sourceItem(entry, true)));
 }
 
 function editButton(task, label) {
@@ -94,7 +131,7 @@ function formFor(task, record) {
   placeholder.value = '';
   placeholder.disabled = true;
   owner.append(placeholder);
-  for (const name of [...fixture.people, 'Chưa ai nhận', 'Người nhận chưa rõ']) {
+  for (const name of [...MEMBERS, 'Chưa ai nhận', 'Người nhận chưa rõ']) {
     owner.append(element('option', name));
   }
   owner.value = record?.owner ?? '';
@@ -128,13 +165,13 @@ function formFor(task, record) {
 function closeEditor(task) {
   editing = null;
   renderBoard();
-  board.querySelector('[data-task="' + fixture.tasks.indexOf(task) + '"] button').focus();
+  board.querySelector('[data-task="' + taskNames.indexOf(task) + '"] button').focus();
 }
 
 function renderBoard() {
-  byId('board-status').textContent = records.size + '/' + fixture.tasks.length + ' đầu việc đã cập nhật';
+  byId('board-status').textContent = records.size + '/' + taskNames.length + ' đầu việc đã cập nhật';
   board.replaceChildren();
-  fixture.tasks.forEach((task, index) => {
+  taskNames.forEach((task, index) => {
     const record = records.get(task);
     const row = element('article', '', 'job');
     row.dataset.task = index;
@@ -155,9 +192,9 @@ function renderBoard() {
 }
 
 function renderResult() {
-  byId('result-status').textContent = records.size + '/' + fixture.tasks.length + ' đầu việc đã cập nhật';
+  byId('result-status').textContent = records.size + '/' + taskNames.length + ' đầu việc đã cập nhật';
   resultRows.replaceChildren();
-  for (const task of fixture.tasks) {
+  for (const task of taskNames) {
     const record = records.get(task);
     const row = element('tr', '');
     const title = element('th', task);
@@ -172,8 +209,16 @@ function renderResult() {
   }
 }
 
-byId('task-copy').textContent = fixture.task;
-byId('task-reminder').textContent = fixture.task;
+byId('today').textContent = SCENARIO.today;
+byId('role').textContent = SCENARIO.role;
+byId('situation').textContent = SCENARIO.situation;
+byId('task-copy').textContent = SCENARIO.task;
+byId('task-reminder').textContent = SCENARIO.task;
+byId('minutes-title').textContent = MINUTES.title;
+byId('minutes-details').textContent = MINUTES.meta + ' · ' + MINUTES.attendees;
+byId('chat-details').textContent = CHAT.title + ' · ' + chat.length + ' tin nhắn';
+minutesList.replaceChildren(...minutes.map(renderMinutesItem));
+chatList.replaceChildren(...chat.map((entry) => sourceItem(entry)));
 byId('start').addEventListener('click', () => show('workspace'));
 byId('back').addEventListener('click', () => show('workspace'));
 byId('review').addEventListener('click', () => {
@@ -187,28 +232,22 @@ byId('reset').addEventListener('click', () => {
   if ((records.size || editing) && !window.confirm('Xóa các cập nhật trong lượt này và bắt đầu lại?')) return;
   records = new Map();
   editing = null;
-  selectedSource = 'minutes';
-  queryInput.value = '';
   byId('task-reminder').parentElement.open = false;
-  renderSources();
+  queryInput.value = '';
+  renderSearch();
+  document.querySelector('.source-target')?.classList.remove('source-target');
+  minutesList.parentElement.scrollTop = 0;
+  chatList.parentElement.scrollTop = 0;
   renderBoard();
   renderResult();
   show('context');
 });
 byId('search-form').addEventListener('submit', (event) => {
   event.preventDefault();
-  renderSources(queryInput.value.trim());
+  renderSearch(queryInput.value.trim());
 });
 queryInput.addEventListener('input', () => {
-  if (!queryInput.value.trim()) renderSources();
+  if (!queryInput.value.trim()) renderSearch();
 });
-for (const button of sourceButtons) {
-  button.addEventListener('click', () => {
-    selectedSource = button.dataset.source;
-    queryInput.value = '';
-    renderSources();
-  });
-}
 
-renderSources();
 renderBoard();
