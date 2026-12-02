@@ -9,6 +9,7 @@ const SCENARIO = {
 };
 
 const MEMBERS = ["Tuấn", "Hà (bạn)", "Nam", "Mai", "Khoa"];
+const AVATAR_COLORS = { "Tuấn": "#e07a5f", "Hà (bạn)": "#3d7dd8", "Nam": "#2a9d8f", "Mai": "#c05299", "Khoa": "#e9a23b" };
 
 const MINUTES = {
   title: "Biên bản họp nhóm 4 — PTTKHT",
