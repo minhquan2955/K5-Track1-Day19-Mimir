@@ -6,26 +6,26 @@
 
 - [x] Xác định case, giả thuyết ban đầu, Conversation Guide và Solution Parking Lot có năm ý tưởng. [README Day 17](https://github.com/minhquan2955/K5-Track1-Day17-Mimir/blob/main/README.md)
 - [x] Tìm ba phiếu phỏng vấn của nhóm. [Quân](https://github.com/minhquan2955/K5-Track1-Day17-Mimir/blob/main/interview/2A202603510-notes.md) · [Ba](https://github.com/minhquan2955/K5-Track1-Day17-Mimir/blob/main/interview/2A202603489-notes.md) · [Bình](https://github.com/minhquan2955/K5-Track1-Day17-Mimir/blob/main/interview/2A202603709-notes.md)
-- [ ] Mở Insight Summary đã chốt của nhóm. Nếu chưa có, đối chiếu ba phiếu và tóm tắt 1–3 insight kèm bằng chứng, nhận định về giả thuyết và ẩn số còn lại.
+- [x] Mở Insight Summary đã chốt của nhóm. [Insight Summary Day 17](https://github.com/minhquan2955/K5-Track1-Day17-Mimir/blob/main/insight-summary.md) Nếu chưa có, đối chiếu ba phiếu và tóm tắt 1–3 insight kèm bằng chứng, nhận định về giả thuyết và ẩn số còn lại.
 
 **Chi tiết cần giữ khi chốt giả thuyết:** Phiếu của Bình ghi hai thời điểm khác nhau. Lúc tan họp chưa có ai nhận vẽ sơ đồ Use Case. Sáng hôm sau mới có người nhận qua Zalo. Khi cần sơ đồ để viết tiếp đặc tả, người theo dõi phải dò lại chat để tìm người nhận. Hai phiếu còn lại chưa ghi nhận một lần chậm bàn giao cụ thể.
 
 ## Chặng 1 · Khóa giả thuyết · 15 phút
 
-- [ ] Chốt một Hypothesis Problem đủ năm thành tố: tình huống, người dùng, việc cần làm, rào cản và hậu quả.
-- [ ] Gắn ít nhất một bằng chứng từ Insight Summary Day 17 và nêu một ẩn số để buổi thử trả lời. Có thể kiểm tra liệu người dùng có phân biệt được việc chưa có người nhận với việc đã có người nhận nhưng khó tìm lại thông tin.
+- [x] Chốt một Hypothesis Problem đủ năm thành tố: tình huống, người dùng, việc cần làm, rào cản và hậu quả.
+- [x] Gắn ít nhất một bằng chứng từ Insight Summary Day 17 và nêu một ẩn số để buổi thử trả lời. Có thể kiểm tra liệu người dùng có phân biệt được việc chưa có người nhận với việc đã có người nhận nhưng khó tìm lại thông tin.
 
-[Hướng dẫn chặng 1](chang1-guide.md)
+[Hướng dẫn chặng 1](chang1-guide.md) · [Bài làm](README.md#chặng-1--khoá-giả-thuyết-từ-insight-summary)
 
 ## Chặng 2 · Chọn A/B/C · 20 phút
 
-- [ ] Đọc lại Parking Lot, chọn ba cơ chế khác nhau về mức tự trị và phân công một thành viên phụ trách mỗi option.
-- [ ] Viết Comparison Contract. Giữ chung người dùng, tình huống, nhiệm vụ, kết quả mong đợi và dữ liệu mẫu. Mô tả cơ chế, thao tác của người dùng, phần AI xử lý, điểm kích hoạt và sự đánh đổi của từng option.
-- [ ] Làm Distance Check cho cả ba cặp A/B, B/C và A/C. Chỉ rõ khác biệt ở thao tác và quyền quyết định.
+- [x] Đọc lại Parking Lot, chọn ba cơ chế khác nhau về mức tự trị và phân công một thành viên phụ trách mỗi option.
+- [x] Viết Comparison Contract. Giữ chung người dùng, tình huống, nhiệm vụ, kết quả mong đợi và dữ liệu mẫu. Mô tả cơ chế, thao tác của người dùng, phần AI xử lý, điểm kích hoạt và sự đánh đổi của từng option.
+- [x] Làm Distance Check cho cả ba cặp A/B, B/C và A/C. Chỉ rõ khác biệt ở thao tác và quyền quyết định.
 
 Gợi ý để nhóm cân nhắc: A cho người dùng tự đối chiếu và cập nhật bảng việc. B để AI đề xuất kèm nguồn, người dùng duyệt. C để AI tự cập nhật mục có bằng chứng rõ, chuyển mục mơ hồ cho người dùng xử lý và cho phép hoàn tác.
 
-[Hướng dẫn chặng 2](chang2-guide.md)
+[Hướng dẫn chặng 2](chang2-guide.md) · [Bài làm](README.md#chặng-2--lựa-chọn-ba-solution-options-đối-lập) · Phân công: A — Quân, B — Bình, C — Ba
 
 ## Chặng 3 · Human–AI Design Pass · 30 phút
 
