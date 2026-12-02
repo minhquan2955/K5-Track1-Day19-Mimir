@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bảng việc nhóm · Option C</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <span class="app">Bảng việc nhóm 4 · PTTKHT</span>
+    <button class="reset" id="reset" title="Dành cho người điều phối: đưa prototype về trạng thái ban đầu">↺ Làm lại từ đầu</button>
+  </header>
+
+  <main>
+    <!-- Màn hình 1: bối cảnh chung (giống A/B/C) -->
+    <section class="screen active" id="s1">
+      <div class="card task-card">
+        <h1>Tình huống</h1>
+        <p class="muted small" id="today"></p>
+        <p id="role"></p>
+        <p id="situation"></p>
+        <p><b>Nhiệm vụ:</b> <span id="task"></span></p>
+      </div>
+      <div class="card">
+        <div class="tabs" data-target="src1">
+          <button data-tab="minutes" class="on">📄 Biên bản họp</button>
+          <button data-tab="chat">💬 Nhóm Zalo</button>
+        </div>
+        <div class="sources" id="src1"></div>
+      </div>
+      <button class="primary" id="go2">Mở Bảng việc nhóm →</button>
+    </section>
+
+    <!-- Màn hình 2: tương tác then chốt (Option C) -->
+    <section class="screen" id="s2">
+      <div class="banner" id="banner"></div>
+      <div class="layout">
+        <div>
+          <div class="card">
+            <div class="bar">
+              <h2>Bảng việc</h2>
+              <button id="undoLast" disabled>↶ Hoàn tác thao tác vừa rồi</button>
+            </div>
+            <table>
+              <thead><tr><th style="width:24%">Đầu việc</th><th style="width:20%">Người nhận</th><th style="width:22%">Hạn giao</th><th>Trạng thái</th><th style="width:96px"></th></tr></thead>
+              <tbody id="board"></tbody>
+            </table>
+          </div>
+          <div class="card log">
+            <h2>Nhật ký thay đổi</h2>
+            <ul id="log"></ul>
+          </div>
+          <div class="card">
+            <div class="tabs" data-target="src2">
+              <button data-tab="minutes" class="on">📄 Biên bản họp</button>
+              <button data-tab="chat">💬 Nhóm Zalo</button>
+            </div>
+            <div class="sources" id="src2"></div>
+          </div>
+        </div>
+        <aside class="card queue">
+          <h2>Cần bạn xử lý <span id="qcount"></span></h2>
+          <p class="muted small">Trợ lý không tự ghi những mục dưới đây vì thông tin chưa rõ.</p>
+          <div id="queue"></div>
+        </aside>
+      </div>
+      <div class="bar">
+        <button id="back1">← Xem lại tình huống</button>
+        <button class="primary" id="go3">Xong →</button>
+      </div>
+    </section>
+
+    <!-- Màn hình 3: kết quả & quyết định -->
+    <section class="screen" id="s3">
+      <div id="leftWarn"></div>
+      <div class="card answer" id="answer"></div>
+      <div class="card">
+        <h2>Bảng việc nhóm sẽ thấy</h2>
+        <table>
+          <thead><tr><th>Đầu việc</th><th>Người nhận</th><th>Hạn giao</th><th>Trạng thái</th><th>Ai ghi</th></tr></thead>
+          <tbody id="final"></tbody>
+        </table>
+      </div>
+      <div class="bar">
+        <button id="back2">← Quay lại sửa</button>
+        <span class="muted small">Đã lưu bảng việc.</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
