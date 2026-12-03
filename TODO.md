@@ -35,34 +35,34 @@ Gợi ý để nhóm cân nhắc: A cho người dùng tự đối chiếu và c
 
 ## Chặng 4 · Dựng ba micro-prototype · 80 phút
 
-- [ ] Thống nhất màn hình bối cảnh, dữ liệu mẫu và thành phần giao diện dùng chung. Dữ liệu có thể gồm biên bản và chat giả lập với cả đầu việc đã chốt và đầu việc còn thiếu người nhận hoặc hạn.
-- [ ] Mỗi thành viên dựng option của mình với 2–3 màn hình hoặc trạng thái. Giữ chung khoảng 70% trải nghiệm và tập trung khác biệt ở cơ chế tương tác chính. Dùng phản hồi AI giả lập nếu cần.
-- [ ] Thêm ghi chú riêng cho người điều phối về hành vi kỳ vọng, điểm cần quan sát và các chi tiết cần để tester tự khám phá.
+- [x] Thống nhất màn hình bối cảnh, dữ liệu mẫu và thành phần giao diện dùng chung. Dữ liệu có thể gồm biên bản và chat giả lập với cả đầu việc đã chốt và đầu việc còn thiếu người nhận hoặc hạn. *Ba bản `data.js` giống nhau. Màu giao diện của A vẫn khác B và C.*
+- [x] Mỗi thành viên dựng option của mình với 2–3 màn hình hoặc trạng thái. Giữ chung khoảng 70% trải nghiệm và tập trung khác biệt ở cơ chế tương tác chính. Dùng phản hồi AI giả lập nếu cần.
+- [ ] Thêm ghi chú riêng cho người điều phối về hành vi kỳ vọng, điểm cần quan sát và các chi tiết cần để tester tự khám phá. *B và C có ghi chú trong README của prototype; A chưa có.*
 - [ ] Bấm thử chéo A/B/C. Kiểm tra link trên thiết bị sẽ dùng, luồng hoàn thành nhiệm vụ và thao tác reset về bối cảnh ban đầu.
 
-[Hướng dẫn chặng 4](chang4-guide.md)
+[Hướng dẫn chặng 4](chang4-guide.md) · [Bài làm](README.md#chặng-4--ba-micro-prototype)
 
 ## Chặng 5 · Chuẩn bị kiểm thử · 15 phút
 
-- [ ] Viết một câu hỏi mở về bối cảnh và một nhiệm vụ hướng đến kết quả dùng chung cho A/B/C. Ví dụ “Bạn cần sơ đồ để viết tiếp đặc tả. Hãy xác định ai đã nhận việc và hạn bàn giao. Nếu thông tin chưa được chốt, hãy ghi lại trạng thái hiện tại.”
-- [ ] Chuẩn bị ghi bảy điểm quan sát: thao tác đầu tiên, do dự, đọc hoặc bỏ qua bằng chứng, hiểu sai, cần trợ giúp, thao tác sửa hoặc khôi phục, lựa chọn và đánh đổi.
-- [ ] Mỗi thành viên hẹn lại người mình đã phỏng vấn Day 17. Chốt thứ tự luân phiên cho ba phiên, ví dụ A–B–C, B–C–A và C–A–B.
+- [x] Viết một câu hỏi mở về bối cảnh và một nhiệm vụ hướng đến kết quả dùng chung cho A/B/C. Ví dụ “Bạn cần sơ đồ để viết tiếp đặc tả. Hãy xác định ai đã nhận việc và hạn bàn giao. Nếu thông tin chưa được chốt, hãy ghi lại trạng thái hiện tại.” *Xem interview/test-script.md.*
+- [x] Chuẩn bị ghi bảy điểm quan sát: thao tác đầu tiên, do dự, đọc hoặc bỏ qua bằng chứng, hiểu sai, cần trợ giúp, thao tác sửa hoặc khôi phục, lựa chọn và đánh đổi. *Mẫu phiếu và thẻ Bingo.*
+- [x] Mỗi thành viên hẹn lại người mình đã phỏng vấn Day 17. Chốt thứ tự luân phiên cho ba phiên, ví dụ A–B–C, B–C–A và C–A–B. *Thứ tự luân phiên đã chốt trong test-script, nhưng cả ba phiên thực tế đều thử A → B → C.*
 
-[Hướng dẫn chặng 5](chang5-guide.md)
+[Hướng dẫn chặng 5](chang5-guide.md) · [Bài làm](README.md#chặng-5--chuẩn-bị-kiểm-thử)
 
 ## Chặng 6 · Kiểm thử và tổng hợp · 80 phút
 
-- [ ] Quân dẫn một phiên 20 phút, cho tester thử đủ A/B/C và tự viết Feedback Note.
-- [ ] Ba dẫn một phiên 20 phút, cho tester thử đủ A/B/C và tự viết Feedback Note.
-- [ ] Bình dẫn một phiên 20 phút, cho tester thử đủ A/B/C và tự viết Feedback Note.
+- [x] Quân dẫn một phiên 20 phút, cho tester thử đủ A/B/C và tự viết Feedback Note.
+- [x] Ba dẫn một phiên 20 phút, cho tester thử đủ A/B/C và tự viết Feedback Note.
+- [x] Bình dẫn một phiên 20 phút, cho tester thử đủ A/B/C và tự viết Feedback Note.
 - [ ] Trong mỗi phiên, dành 2 phút xác nhận bối cảnh, 12 phút thử ba option, 4 phút hỏi về lựa chọn và đánh đổi, 2 phút hoàn thiện ghi chép. Để tester tự thao tác, ghi lời nói và hành vi trước khi diễn giải.
-- [ ] Dành 20 phút tổng hợp ba phiếu thành Group Feedback Synthesis. Chỉ ra điểm lặp hoặc mâu thuẫn, chốt **đúng một Next Change** có dẫn chứng và ghi **Still Unproven**.
+- [x] Dành 20 phút tổng hợp ba phiếu thành Group Feedback Synthesis. Chỉ ra điểm lặp hoặc mâu thuẫn, chốt **đúng một Next Change** có dẫn chứng và ghi **Still Unproven**. *Xem interview/group-feedback-synthesis.md.*
 
-[Hướng dẫn chặng 6](chang6-guide.md)
+[Hướng dẫn chặng 6](chang6-guide.md) · [Bài làm](README.md#chặng-6--kết-quả-kiểm-thử) · [Tổng hợp nhóm](interview/group-feedback-synthesis.md)
 
 ## Trước khi nộp repo nhóm
 
-- [ ] Gom Hypothesis Problem và bằng chứng Day 17, A/B/C và Comparison Contract, Human–AI Decision Table, ba prototype, Test Prompt và Observation Focus, ba Feedback Notes và Group Feedback Synthesis.
+- [x] Gom Hypothesis Problem và bằng chứng Day 17, A/B/C và Comparison Contract, Human–AI Decision Table, ba prototype, Test Prompt và Observation Focus, ba Feedback Notes và Group Feedback Synthesis.
 - [ ] Kiểm tra các liên kết, mỗi thành viên rà lại phiếu của mình và tự viết phần đóng góp, reflection.
 - [ ] Cập nhật `ai-support-log.md` với công cụ, mục đích, kết quả AI và phần nhóm đã chỉnh hoặc bác bỏ. Ghi cả lượt dùng Codex để rà đề và lập checklist. Dùng ghi chép thực tế cho trích dẫn, hành vi và phản hồi của tester.
 
