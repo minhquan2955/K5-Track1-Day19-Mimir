@@ -6,7 +6,7 @@ Nguồn: ghi chú tại phiên và [transcript của Quân](transcript_Quan.md).
 - **Mã tester** T1 · **Liên hệ với phiên Day 17**: MSV: 2A202603888
 - **Ngày thử / thiết bị** 3/12/2026 · Web.
 - **Thứ tự đã thử** A,B,C
-- **Tình huống thật tester kể ở đầu phiên** Không ghi nhận được. Đoạn 1 chỉ có lời người điều phối nhắc lại buổi trước và giao nhiệm vụ.
+- **Tình huống thật tester kể ở đầu phiên** Khó khăn khi cần take notes sau các cuộc họp và phân bổ đúng task đến đúng người sau khi họp xong
 
 ## Observed · Hành vi và lời nói
 
