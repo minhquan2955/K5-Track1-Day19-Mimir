@@ -32,3 +32,15 @@ Mỗi thành viên sao chép mẫu dưới đây và điền bằng lời của 
 
 - Khi tester chọn Option C, tôi nhận ra việc AI điền sẵn bảng chỉ giải quyết một phần nhu cầu. Chi tiết khiến tôi chú ý là tester thích việc AI lọc tin nhắn, nhưng vẫn muốn tự quyết định ở những chỗ chưa rõ và lo có thể bỏ sót việc nếu đọc lướt.
 - Nếu làm lại, tôi sẽ thử đặt tin nhắn gốc ngay cạnh hạn bàn giao mà AI đã điền, vì đó là lúc người dùng cần đối chiếu trước khi chốt. Tôi muốn kiểm tra xem cách này có giúp họ tự phát hiện hạn sai hay không.
+
+### Nguyễn Văn Ba · Option C · Phiên T3
+
+**Đóng góp cá nhân**
+
+- Tôi trực tiếp làm Option-C-prototype, dữ liệu mẫu dùng chung `data.js`, nháp Chặng 1–2, Chặng 3 Decision Table và phiếu feedback T3.
+- Khi điều phối phiên T3, tôi cho tester thử prototype theo thứ tự A → B → C, hỏi các câu hỏi quanh prototype và ghi lại bằng ghi âm. Điểm tôi làm chưa đúng kịch bản là đổi thứ tự thử (kịch bản là C → A → B) và giải thích cơ chế từng option trước khi tester tự thử.
+
+**Bài học cá nhân**
+
+- Khi tester so sánh Option B với Option C, tôi nhận ra tự động hoá chưa chắc đã tiện hơn, và phải chú ý đến quyền riêng tư. Chi tiết khiến tôi rút ra điều đó là tester nói *"phải làm chia ra để kiểu cái gì đọc được cái gì không chứ"*.
+- Nếu làm lại, tôi sẽ đầu tư hơn vào quyền riêng tư, vì ai cũng cần điều đó.
