@@ -3,8 +3,8 @@
 Điền từ hành vi và lời nói trong phiên thực tế. Dùng “Không quan sát được” khi thiếu dữ kiện.
 
 - **Người điều phối** Nguyễn Văn Ba
-- **Mã tester** T3 · **Liên hệ với phiên Day 17** …
-- **Ngày thử / thiết bị** 03/12/2026 · …
+- **Mã tester** T3 · **Liên hệ với phiên Day 17** Chinh, người tôi đã phỏng vấn ở Day 17 (phiếu 2A202603489-notes.md)
+- **Ngày thử / thiết bị** 03/12/2026 · Máy tính
 - **Thứ tự đã thử** A → B → C (khác thứ tự đề xuất C → A → B trong kịch bản)
 - **Tình huống thật tester kể ở đầu phiên** Không ghi được trong bản chép lời. Đầu bản ghi chỉ có tester nói *"Đúng rồi, đúng rồi, đúng rồi"*, không rõ trả lời câu hỏi nào.
 
