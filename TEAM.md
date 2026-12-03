@@ -7,3 +7,28 @@
 | Nguyễn Minh Quân  | 2A202603510 |
 | Nguyễn Văn Ba     | 2A202603489 |
 | Đỗ Thị Thanh Bình | 2A202603709 |
+
+## Đóng góp và bài học cá nhân
+
+Mỗi thành viên sao chép mẫu dưới đây và điền bằng lời của mình.
+
+### Mẫu trống · [Họ tên] · Option […] · Phiên […]
+
+| Nội dung | Phần tự điền |
+| --- | --- |
+| Đóng góp cho sản phẩm | Tôi trực tiếp làm […] trong Option […]. |
+| Đóng góp trong phiên kiểm thử | Khi điều phối phiên […], tôi […]. |
+| Bài học về sản phẩm | Khi tester […] ở Option […], tôi nhận ra […]. Chi tiết khiến tôi rút ra điều đó là […]. |
+| Nếu làm lại | Tôi sẽ […] vì […]. |
+
+### Nguyễn Minh Quân · Option A · Phiên T1
+
+**Đóng góp cá nhân**
+
+- Tôi phụ trách phỏng vấn Tester T1 và trực tiếp làm Option-A-prototype.
+- Trong phiên kiểm thử, tôi hoàn thành feedback được rút ra từ quá trình phỏng vấn.
+
+**Bài học cá nhân**
+
+- Khi tester chọn Option C, tôi nhận ra việc AI điền sẵn bảng chỉ giải quyết một phần nhu cầu. Chi tiết khiến tôi chú ý là tester thích việc AI lọc tin nhắn, nhưng vẫn muốn tự quyết định ở những chỗ chưa rõ và lo có thể bỏ sót việc nếu đọc lướt.
+- Nếu làm lại, tôi sẽ thử đặt tin nhắn gốc ngay cạnh hạn bàn giao mà AI đã điền, vì đó là lúc người dùng cần đối chiếu trước khi chốt. Tôi muốn kiểm tra xem cách này có giúp họ tự phát hiện hạn sai hay không.

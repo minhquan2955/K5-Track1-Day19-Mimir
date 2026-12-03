@@ -139,16 +139,16 @@ Mỗi tester làm cùng nhiệm vụ trên cả ba option. Câu hỏi mở đầ
 
 ## Chặng 6 — Kết quả kiểm thử
 
-Mỗi thành viên điền phiếu của mình sau phiên thử. Ghi thứ tự thực tế và một bằng chứng cụ thể cho lựa chọn của tester.
+Ba phiên thực tế đều theo thứ tự A → B → C. Kết quả dưới đây có thể chịu ảnh hưởng của thứ tự thử và lời giải thích của người điều phối.
 
 | Phiếu cá nhân | Thứ tự đã thử | Option được chọn | Hành vi hoặc lời nói giải thích sự đánh đổi |
 | --- | --- | --- | --- |
-| [T1 · Nguyễn Minh Quân](interview/feedback-Quan.md) | … | … | … |
-| [T2 · Đỗ Thị Thanh Bình](interview/feedback-Binh.md) | … | … | … |
+| [T1 · Nguyễn Minh Quân](interview/feedback-Quan.md) | A → B → C | C | Muốn AI lọc tin và điền trước, chấp nhận rà kỹ vì AI có thể giao sai việc. |
+| [T2 · Đỗ Thị Thanh Bình](interview/feedback-Binh.md) | A → B → C | C | Muốn AI tự ghi mục đã rõ và chỉ yêu cầu xác nhận khi thông tin còn mơ hồ. |
 | [T3 · Nguyễn Văn Ba](interview/feedback-Ba.md) | A → B → C | B | *"nếu như mà thấy không khác gì nhau thì cái này quá rườm rà"*: tester chỉ thấy B đáng dùng hơn C khi B khác C ở chỗ AI được đọc gì. Chốt B ngay sau khi người điều phối giải thích B "hỏi trước khi đề xuất", nên lựa chọn này bị ảnh hưởng bởi lời giải thích. |
 
-Sau khi đối chiếu ba phiếu trong [bảng tổng hợp nhóm](interview/group-feedback-synthesis.md), ghi kết luận chung dưới đây.
+- **Điểm lặp và khác biệt.** T1 và T2 chọn C để giảm thao tác. T1 sẵn sàng rà lại bảng, còn T2 muốn tập trung vào mục chưa rõ. T3 chọn B vì muốn kiểm soát nguồn AI được đọc.
+- **Next Change đã được nhóm thống nhất.** Ở bảng việc của C, hiển thị đoạn tin nhắn gốc cạnh hạn bàn giao do AI điền. T1 lo bỏ sót khi rà bảng và phiếu T2 chưa ghi nhận việc phát hiện hạn Slide bị điền sai.
+- **Still Unproven.** Có trích dẫn cạnh hạn bàn giao, tester có tự phát hiện và sửa hạn Slide trước khi chốt bảng không?
 
-- **Điểm lặp hoặc mâu thuẫn** · [Tester nào gặp tình huống nào? Hành vi giống hoặc khác nhau ở đâu?]
-- **Next Change** · [Chốt đúng một thay đổi. Ghi rõ option, bước cần sửa và hành vi ở phiên nào dẫn đến quyết định.]
-- **Still Unproven** · [Ghi một câu hỏi quan trọng mà ba phiên thử vẫn chưa trả lời.]
+[Bảng đối chiếu ba phiên và căn cứ cho Next Change](interview/group-feedback-synthesis.md)
