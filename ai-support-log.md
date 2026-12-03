@@ -7,3 +7,4 @@
 | 5, 6 | Nhóm Mimir | Codex | Rà yêu cầu kiểm thử A/B/C và soạn cấu trúc ghi chép cho ba phiên. | [Kịch bản điều phối](interview/test-script.md), [mẫu Feedback Note trống](interview/feedback-note-template.md) và [mẫu Group Feedback Synthesis trống](interview/group-feedback-synthesis.md). | *(Nhóm điền sau khi rà và sử dụng các mẫu.)* |
 | 3–6 | Nhóm Mimir | Codex | Chuẩn bị khung báo cáo để điền sau kiểm thử. | Khung Chặng 3–6 trong README và ba phiếu cá nhân T1–T3. | *(Nhóm điền sau khi rà soát.)* |
 | 5 | Nhóm Mimir | Codex | Dựng phiếu quan sát theo image.png. | [Thẻ Bingo](interview/bingo.html) có 9 ô tích và vùng nhập nguyên văn lời tester. | Nhóm điền sau khi dùng thử. |
+| 5–6 | Nhóm Mimir | Codex | Đối chiếu transcript T1 để bổ sung phiếu feedback của Quân. | Điền đánh đổi, đề xuất và câu hỏi còn mở, đánh dấu kết quả thao tác thiếu dữ kiện. | Nhóm điền sau khi rà lại với ghi chú tại phiên. |
