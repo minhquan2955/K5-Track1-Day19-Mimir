@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thẻ Bingo – Săn breakdown</title>
+<style>
+* { box-sizing: border-box }
+:root { --purple: #66518b; --orange: #b74b29; color: #332b40; font-family: "Segoe UI", Arial, sans-serif }
+body { margin: 0; background: #efedf4; padding: clamp(10px,3vw,40px) }
+main { max-width: 1280px; margin: auto; padding: clamp(16px,3vw,44px); border: 2px solid var(--purple); border-radius: 20px; background: #fffefa }
+header small, h1, h2 { text-transform: uppercase; font-weight: 800 }
+header small { color: var(--orange); letter-spacing: .15em }
+h1 { font-size: clamp(1.8rem,4vw,3.5rem); font-style: italic; margin: 8px 0; line-height: 1.13; color: var(--purple) }
+h1 span, strong { color: var(--orange) }
+header p { margin: 0 0 24px; color: #625c69 }
+.meta, .board { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px }
+.meta { margin-bottom: 16px }
+.field, fieldset { margin: 0; min-width: 0; border: 1px solid #d4cfdd; border-radius: 10px; padding: 10px 14px; font-weight: 600 }
+.field { display: flex; align-items: baseline; gap: 8px }
+.field input { min-width: 0; width: 0; flex: 1; border: 0; border-bottom: 1px dotted var(--purple); background: transparent; font: inherit }
+fieldset { display: flex; gap: 8px; align-items: center }
+legend { float: left; margin-right: 8px }
+input { accent-color: var(--purple) }
+article { --accent: var(--purple); padding: 16px; border: 1px solid #cdc6d6; border-left: 4px solid var(--accent); border-radius: 12px; background: white }
+article.center { --accent: var(--orange); border-color: var(--accent) }
+article:has(input:checked) { background: #f1edf8 }
+article.center:has(input:checked) { background: #fff0e6 }
+h2 { margin: 0; font-size: 1rem; color: var(--accent) }
+h2 label { display: flex; align-items: center; gap: 8px; cursor: pointer }
+h2 b { display: grid; place-items: center; flex: none; width: 26px; height: 26px; background: var(--accent); color: white; border-radius: 50% }
+h2 input { margin-left: auto; width: 20px; height: 20px; flex: none }
+article p { margin: 10px 0; line-height: 1.4 }
+textarea { width: 100%; min-height: 58px; resize: vertical; padding: 6px 0; border: 0; border-bottom: 1px dotted #a098ae; background: transparent; color: inherit; font: inherit }
+:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px }
+footer { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 18px; line-height: 1.45 }
+footer b { background: var(--purple); color: white; padding: 5px 10px; border-radius: 6px }
+footer strong { margin-left: auto }
+@media(max-width: 850px) { .meta { grid-template-columns: 1fr } }
+@media(max-width: 680px) { .board { grid-template-columns: 1fr } footer strong { margin-left: 0 } }
+</style>
+<main>
+<header><small>AI in Action · Day 19</small>
+<h1>Thẻ Bingo <span>– Săn breakdown</span></h1>
+<p>Quan sát tester trong lúc trải nghiệm và ghi lại những gì thực sự xảy ra.</p></header>
+<form autocomplete="off">
+<div class="meta">
+<label class="field">Nhóm <input name="group"></label>
+<label class="field">Tên tester <input name="tester"></label>
+<fieldset><legend>Option đang test</legend>
+<label><input type="radio" name="option" value="A"> A</label>
+<label><input type="radio" name="option" value="B"> B</label>
+<label><input type="radio" name="option" value="C"> C</label></fieldset>
+</div>
+<div class="board"></div>
+</form>
+<footer><b>Luật chơi</b><span>Thấy mới tích và ghi nguyên văn lời tester hoặc thao tác quan sát được.</span>
+<strong role="status"></strong></footer>
+<p id="warning" role="alert" hidden>Trình duyệt chưa lưu được phiếu. Hãy sao chép ghi chú trước khi đóng trang.</p>
+</main>
+<script>
+const cards = [
+  [5, 'Hiểu sai A → B', 'Tưởng làm A hóa ra làm B?'],
+  [2, 'Đứng hình >3s', 'Dừng chuột, cau mày, ngập ngừng ở đâu?'],
+  [8, 'Sự đánh đổi', 'Tester nói “chấp nhận… để…”?'],
+  [3, 'Có kiểm chứng', 'Có soi lại AI (mở cái ở trên ra xem)?'],
+  [9, 'Phương án được chọn', 'Tester đã chọn phương án nào sau khi trải nghiệm?'],
+  [6, 'Cầu cứu', 'Hỏi “bấm vào đâu? xong chưa?”'],
+  [7, 'Thao tác khi kết quả không vừa ý', 'Tự tìm Edit / Undo / làm lại?'],
+  [1, 'Điểm chạm đầu', 'Nhìn vào đâu, bấm vào đâu đầu tiên?'],
+  [4, 'Tin luôn', 'Bỏ qua, dùng luôn không kiểm tra?']
+];
+const form = document.querySelector('form');
+const board = document.querySelector('.board');
+for (const [id, title, prompt] of cards) {
+  const card = document.createElement('article');
+  if (id === 9) card.className = 'center';
+  card.innerHTML = `<h2><label><b>${id}</b>${title}<input type="checkbox" name="check${id}"></label></h2>
+    <p>${prompt}</p><textarea name="note${id}" aria-label="Ghi chú cho ô ${id}: ${title}" placeholder="Ghi nguyên văn lời tester…"></textarea>`;
+  board.append(card);
+}
+const storageKey = 'mimir.bingo.day19.v1';
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+  for (const field of form.elements) {
+    if (!field.name || !Object.hasOwn(saved, field.name)) continue;
+    if (field.type === 'radio') field.checked = saved.option === field.value;
+    else if (field.type === 'checkbox') field.checked = saved[field.name] === 'on';
+    else field.value = saved[field.name];
+  }
+} catch { document.querySelector('#warning').hidden = false; }
+const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function showResult() {
+  const checks = board.querySelectorAll('[type=checkbox]');
+  const bingo = lines.some(line => line.every(i => checks[i].checked));
+  document.querySelector('[role=status]').textContent = bingo ? 'BINGO! Đã tích 3 ô thẳng hàng.' : 'Được 3 ô thẳng hàng là hô BINGO!';
+}
+form.addEventListener('input', () => {
+  showResult();
+  try { localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(new FormData(form)))); }
+  catch { document.querySelector('#warning').hidden = false; }
+});
+form.addEventListener('submit', event => event.preventDefault());
+showResult();
+</script>
+</html>
