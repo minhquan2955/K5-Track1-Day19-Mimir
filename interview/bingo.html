@@ -71,32 +71,63 @@ const cards = [
 ];
 const form = document.querySelector('form');
 const board = document.querySelector('.board');
+function shared(id) { return id === 8 || id === 9; }
 for (const [id, title, prompt] of cards) {
   const card = document.createElement('article');
   if (id === 9) card.className = 'center';
   card.innerHTML = `<h2><label><b>${id}</b>${title}<input type="checkbox" name="check${id}"></label></h2>
-    <p>${prompt}</p><textarea name="note${id}" aria-label="Ghi chú cho ô ${id}: ${title}" placeholder="Ghi nguyên văn lời tester…"></textarea>`;
+    <p>${prompt}${shared(id) ? " · Tổng kết cả phiên" : ""}</p><textarea name="note${id}" aria-label="Ghi chú cho ô ${id}: ${title}" placeholder="Ghi nguyên văn lời tester…"></textarea>`;
   board.append(card);
 }
 const storageKey = 'mimir.bingo.day19.v1';
+let saved = {};
+const warn = () => { document.querySelector('#warning').hidden = false; };
 try {
-  const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
-  for (const field of form.elements) {
-    if (!field.name || !Object.hasOwn(saved, field.name)) continue;
-    if (field.type === 'radio') field.checked = saved.option === field.value;
-    else if (field.type === 'checkbox') field.checked = saved[field.name] === 'on';
-    else field.value = saved[field.name];
+  saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {};
+} catch { warn(); }
+let active = ['A','B','C'].includes(saved.option) ? saved.option : 'A';
+form.elements.option.value = active;
+form.elements.group.value = saved.group || '';
+form.elements.tester.value = saved.tester || '';
+// Keep observations from the original single-board format under its selected option.
+if (!saved.rounds) {
+  saved.rounds = {};
+  saved.summary = {};
+  saved.rounds[active] = {};
+  for (const [id] of cards) {
+    const target = shared(id) ? saved.summary : saved.rounds[active];
+    target[id] = { checked: saved['check' + id] === 'on', note: saved['note' + id] || '' };
   }
-} catch { document.querySelector('#warning').hidden = false; }
+}
+function restoreRound() {
+  for (const [id] of cards) {
+    const entry = (shared(id) ? saved.summary : saved.rounds[active])?.[id];
+    form.elements['check' + id].checked = !!entry?.checked;
+    form.elements['note' + id].value = entry?.note || '';
+  }
+}
+restoreRound();
 const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 function showResult() {
   const checks = board.querySelectorAll('[type=checkbox]');
   const bingo = lines.some(line => line.every(i => checks[i].checked));
   document.querySelector('[role=status]').textContent = bingo ? 'BINGO! Đã tích 3 ô thẳng hàng.' : 'Được 3 ô thẳng hàng là hô BINGO!';
 }
-form.addEventListener('input', () => {
+form.addEventListener('input', event => {
+  if (event.target.name === 'option') {
+    active = form.elements.option.value;
+    restoreRound();
+  }
+  saved.option = active;
+  saved.group = form.elements.group.value;
+  saved.tester = form.elements.tester.value;
+  saved.rounds[active] ??= {};
+  for (const [id] of cards) {
+    const target = shared(id) ? saved.summary : saved.rounds[active];
+    target[id] = { checked: form.elements['check' + id].checked, note: form.elements['note' + id].value };
+  }
   showResult();
-  try { localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(new FormData(form)))); }
+  try { localStorage.setItem(storageKey, JSON.stringify(saved)); }
   catch { document.querySelector('#warning').hidden = false; }
 });
 form.addEventListener('submit', event => event.preventDefault());
