@@ -89,16 +89,37 @@ Vị trí trên phổ tự trị: **A** — In-line Copilot / User-led · **B** 
 
 **🚪 Gate 2:** Cả ba phục vụ cùng nhóm phó, cùng nhiệm vụ xác định người nhận và hạn giao sơ đồ Use Case, cùng đích đến (bảng việc phản ánh đúng trạng thái). Ba option khác nhau ở **ai kết luận ai đã nhận việc** và **ai được ghi vào bảng việc** (người theo dõi / AI đề xuất, người duyệt / AI tự ghi phần rõ, người xử lý phần mơ hồ), không khác nhau ở màu sắc hay câu chữ.
 
-## Chặng 3 — Human–AI Decision Table
+## Chặng 3 — Human–AI Design Pass
 
-Điền theo hành vi của từng prototype tại bước cập nhật bảng việc.
+**Điểm tương tác then chốt:** khoảnh khắc người nhận và hạn của từng đầu việc được ghi vào bảng việc nhóm (màn hình 2 của mỗi prototype). Bảng dưới mô tả đúng hành vi đang có trong prototype, không mô tả tính năng chưa dựng.
 
-| Quyết định thiết kế | A · Người tự điền | B · Người duyệt đề xuất | C · AI tự cập nhật |
+### 1. Human–AI Decision Table
+
+| Trụ cột | Option A · Người tự đối chiếu, AI tìm kiếm | Option B · AI đề xuất kèm nguồn, người duyệt | Option C · AI tự cập nhật, chuyển mục mơ hồ cho người |
 | --- | --- | --- | --- |
-| Expectation · Người dùng biết AI làm được gì và giới hạn ở đâu qua chi tiết nào? | … | … | … |
-| Agency · Ai đề xuất, ai quyết định và khi nào bảng việc thay đổi? | … | … | … |
-| Evidence · Người dùng xem nguồn ở đâu và nhận biết hạn giao còn mơ hồ bằng cách nào? | … | … | … |
-| Recovery · Khi bảng ghi sai người nhận hoặc hạn giao, người dùng sửa bằng cách nào? | … | … | … |
+| **1. Expectation** · Người dùng hiểu năng lực và giới hạn của AI bằng cách nào? | Ô tìm kiếm ghi *"Tìm trong biên bản và chat"*, chú thích *"Tìm kiếm hiển thị các đoạn khớp từ khoá theo thời gian"*. Không có trợ lý hay lời đề xuất nào, nên người dùng không có lý do kỳ vọng hệ thống kết luận hộ.<br>**Giới hạn:** chỉ khớp chữ, không hiểu *"để mình làm cho"* là lời nhận việc.<br>**Rủi ro mô hình tâm lý:** liên kết "Chat sau họp" và nhãn "Được trích dẫn" gắn sẵn dưới mục biên bản có thể khiến người dùng tưởng hệ thống đã chọn đúng tin nhắn. | Trước khi bấm, khung trợ lý nói rõ trợ lý *"đọc biên bản họp và nhóm Zalo để đề xuất người nhận, hạn và trạng thái"*, *"Bảng việc chỉ thay đổi khi bạn duyệt. Trợ lý không nhắn tin cho ai."*<br>Sau khi đề xuất: *"Trợ lý có thể hiểu sai, nhất là với lời nói chưa chắc là nhận việc."*<br>Mỗi đề xuất gắn nhãn *"Trợ lý đề xuất · chưa ghi vào bảng"*. | Dải trợ lý đầu bảng: *"Trợ lý đã điền N việc từ biên bản và Zalo · Chỉ điền khi rõ ràng · không tự nhắn ai · có thể sai"*.<br>Chip tím "Trợ lý" ở cột Nguồn đánh dấu dòng do AI ghi; cột **"Cần bạn quyết định"** cho thấy AI dừng ở đâu.<br>**Rủi ro mô hình tâm lý:** câu "chỉ điền khi rõ ràng" có thể khiến người dùng tin luôn cả dòng AI ghi sai (Slide). |
+| **2. Role & Agency** · AI Act, Ask hay Don't Act ở thời điểm then chốt? Vì sao? | **Don't Act.** Người dùng tự đọc, tự kết luận, tự chọn người nhận (có cả "Chưa ai nhận", "Người nhận chưa rõ") và tự gõ hạn. Hệ thống chỉ tìm và nối mục biên bản với tin nhắn liên quan.<br>**Vì sao:** A là phương án giữ toàn bộ quyền và công sức ở người dùng, làm mốc so sánh với B, C.<br>**Giá khi sai:** không có lỗi do AI; rủi ro là người dùng bỏ sót tin đã trôi (tin Khoa *"thứ 7"*) hoặc hiểu *"để mình xem đã"* là Mai đã nhận. | **Ask** cho cả 5 việc. Người dùng bấm "Đề xuất cập nhật"; trợ lý trích người nhận, hạn, gắn nguồn và cờ; người dùng Chấp nhận / Sửa / Bỏ từng dòng. Chỉ được chấp nhận hàng loạt các việc **không có cờ**; việc có cờ phải duyệt từng dòng.<br>**Vì sao:** bảng việc là chỗ cả nhóm nhìn vào để chờ nhau; ghi sai người nhận làm phần việc phụ thuộc dừng chờ nhầm người, đúng hậu quả trong Hypothesis Problem.<br>**Giá khi sai:** việc sai nhưng không có cờ (Slide) có thể lọt qua nút chấp nhận hàng loạt. | **Act** với việc có lời nhận trực tiếp: Chương 1, Đặc tả, Slide và người nhận Sơ đồ Use Case.<br>**Ask** với chỗ mơ hồ: hạn Sơ đồ Use Case (*"chắc mai xong"*) và người nhận Sơ đồ lớp (*"để mình xem đã"*); người dùng chọn nhanh hoặc nhắn hỏi.<br>**Don't Act** với việc nhắn tin cho thành viên: trợ lý chỉ soạn nháp, người dùng sửa và tự bấm "Gửi vào Zalo".<br>**Vì sao:** một dòng sai trên bảng có nguồn để kiểm và hoàn tác được; tin nhắn gửi vào nhóm thì không thu hồi được và tác động tới người khác.<br>**Giá khi sai:** bảng đã ghi sai trước khi ai kiểm (Slide ghi CN thay vì T7); người dùng chỉ phát hiện nếu tự mở nguồn. |
+| **3. Evidence & Uncertainty** · Căn cứ trích dẫn và độ bất định được biểu thị ra sao? | **Căn cứ** là chính văn bản gốc: biên bản và chat mở song song; kết quả tìm kiếm có nút "Xem trong chat nhóm / Xem trong biên bản" cuộn tới và tô sáng dòng gốc.<br>**Độ bất định:** hệ thống không hiển thị; người dùng tự đánh giá. Để trống hạn thì bảng ghi "Hạn chưa rõ". | **Căn cứ:** mỗi đề xuất có *"Dựa vào [nguồn]"* kèm trích dẫn nguyên văn; bấm nguồn mở ngăn kéo Biên bản/Zalo và tô sáng đúng dòng.<br>**Độ bất định:** cờ vàng *"Hạn chỉ là ước lượng"*, *"Nhận sau họp, qua Zalo"*, *"Không có hạn"*; cờ đỏ *"Lời nói chưa chắc là nhận việc"*. Việc AI cho là rõ thì không có cờ. | **Căn cứ:** mỗi dòng AI ghi có chip nguồn ("Biên bản · mục 1", "Zalo · Nam, T3 08:40"): rê chuột xem trích dẫn, bấm mở ngăn kéo tô sáng đúng dòng. Mỗi mục trong hàng chờ kèm trích dẫn nguyên văn.<br>**Độ bất định:** mục mơ hồ được tách sang cột riêng thay vì ghi đại; trạng thái vàng "Hạn chưa rõ" / "Chờ bạn". Việc AI cho là rõ hiện màu xanh "Đã nhận", không phân biệt đã có người kiểm hay chưa. |
+| **4. Control & Recovery** · Người dùng can thiệp và phục hồi khi AI sai bằng cách nào? | **Edit:** "Cập nhật" / "Sửa" từng việc ở bảng và ở màn hình kết quả; "Huỷ" trong form; hỏi xác nhận trước khi bỏ thay đổi chưa lưu.<br>**Undo:** không có nút riêng; sửa bằng cách ghi đè.<br>**Fallback:** không cần, vì A đã là làm thủ công. | **Preview:** màn hình "Xem trước thay đổi" cũ → mới, cảnh báo còn đề xuất chưa duyệt, rồi mới "Lưu vào bảng việc nhóm".<br>**Edit / Reject:** "Sửa", "Bỏ" từng đề xuất.<br>**Undo:** "↶ Hoàn tác" từng dòng; Hoàn tác trên đầu trang và trên thông báo.<br>**Fallback:** "Tự điền, không cần đề xuất" / "Bỏ qua đề xuất, tự điền" giữ lại việc đã duyệt; có thể quay lại đề xuất.<br>**Stop:** không cần, vì bảng không đổi khi chưa duyệt. | **Edit:** "Sửa" tại từng dòng.<br>**Reject:** icon ↶ "Bỏ phần trợ lý điền" đưa dòng về trống (hoặc về "Chờ bạn").<br>**Undo:** Hoàn tác thao tác gần nhất trên thông báo và đầu trang; **Lịch sử thay đổi** ghi rõ Trợ lý / Bạn, đánh dấu dòng đã bỏ.<br>**Fallback:** bỏ phần trợ lý điền từng dòng rồi tự điền như A. Màn hình 3 cảnh báo còn việc chưa quyết định, có "Quay lại sửa".<br>**Chưa có:** bước xem trước (AI đã ghi), nút tắt trợ lý hoặc bỏ toàn bộ phần AI ghi một lần. |
+
+### 2. Mức tự trị so với cái giá khi sai
+
+Cả ba prototype có cùng một lỗi cài sẵn ở dòng Slide (biên bản ghi *"cuối tuần"*, Zalo ghi *"chắc thứ 7 mình gửi"*). Lỗi này đi vào bảng theo ba đường khác nhau:
+
+| Option | AI có tự ghi vào bảng? | Lỗi Slide lọt vào bảng khi nào | Người dùng phát hiện bằng cách nào |
+| --- | --- | --- | --- |
+| A | Không | Chỉ khi người dùng tự đọc biên bản và tự ghi Chủ Nhật | Tự đọc tới tin c12 của Khoa |
+| B | Chỉ sau khi người dùng duyệt | Khi người dùng chấp nhận dòng không cờ mà không mở nguồn | Mở nguồn dòng Slide, rồi tự đối chiếu Zalo |
+| C | Có, ngay khi mở bảng | Luôn có sẵn trên bảng | Rê / bấm chip nguồn dòng Slide, rồi tự đối chiếu Zalo |
+
+Ở B và C, nguồn của dòng Slide chỉ trỏ tới biên bản, không trỏ tới tin Zalo mâu thuẫn. Người dùng phải tự nghĩ tới việc kiểm Zalo. Đây là điểm cần quan sát ở tiêu điểm *Evidence* trong buổi thử.
+
+### 3. Feedback & Data Check
+
+- **Phản hồi:** không option nào học từ thao tác của người dùng. Sửa / Bỏ / Hoàn tác chỉ đổi bảng trong phiên. Phản hồi của trợ lý ở B và C là canned output viết sẵn, không gọi model thật.
+- **Dữ liệu:** trợ lý ở B, C đọc toàn bộ chat nhóm, gồm cả tin không liên quan (đi thư viện, ảnh lịch thi). Prototype dùng dữ liệu giả. Nếu làm thật, cả nhóm cần biết trợ lý đọc chat và có cách tắt; phần này nằm ngoài phạm vi buổi thử.
+
+**🚪 Gate 3:** Cả ba option chỉ rõ ai được ghi vào bảng việc. Quyền tự trị tăng dần A → B → C, và công cụ kiểm soát tăng theo (B có xem trước trước khi lưu, C có bỏ từng dòng AI ghi và lịch sử thay đổi). Không option nào cho AI tự gửi tin nhắn. Điểm cần theo dõi khi thử: C chưa có nút tắt trợ lý hoặc bỏ toàn bộ phần AI ghi một lần.
 
 ## Chặng 4 — Ba micro-prototype
 
@@ -124,7 +145,7 @@ Mỗi thành viên điền phiếu của mình sau phiên thử. Ghi thứ tự 
 | --- | --- | --- | --- |
 | [T1 · Nguyễn Minh Quân](interview/feedback-Quan.md) | … | … | … |
 | [T2 · Đỗ Thị Thanh Bình](interview/feedback-Binh.md) | … | … | … |
-| [T3 · Nguyễn Văn Ba](interview/feedback-Ba.md) | … | … | … |
+| [T3 · Nguyễn Văn Ba](interview/feedback-Ba.md) | A → B → C | B | *"nếu như mà thấy không khác gì nhau thì cái này quá rườm rà"*: tester chỉ thấy B đáng dùng hơn C khi B khác C ở chỗ AI được đọc gì. Chốt B ngay sau khi người điều phối giải thích B "hỏi trước khi đề xuất", nên lựa chọn này bị ảnh hưởng bởi lời giải thích. |
 
 Sau khi đối chiếu ba phiếu trong [bảng tổng hợp nhóm](interview/group-feedback-synthesis.md), ghi kết luận chung dưới đây.
 

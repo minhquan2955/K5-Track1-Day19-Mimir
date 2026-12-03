@@ -29,9 +29,9 @@ Gợi ý để nhóm cân nhắc: A cho người dùng tự đối chiếu và c
 
 ## Chặng 3 · Human–AI Design Pass · 30 phút
 
-- [ ] Điền Human–AI Decision Table cho cả ba option ở điểm tương tác chính. Ghi rõ kỳ vọng và giới hạn, người và AI làm gì, ai quyết định, nguồn bằng chứng và điều chưa chắc, cách sửa hoặc khôi phục.
+- [x] Điền Human–AI Decision Table cho cả ba option ở điểm tương tác chính. Ghi rõ kỳ vọng và giới hạn, người và AI làm gì, ai quyết định, nguồn bằng chứng và điều chưa chắc, cách sửa hoặc khôi phục.
 
-[Hướng dẫn chặng 3](chang3-guide.md)
+[Hướng dẫn chặng 3](chang3-guide.md) · [Bài làm](README.md#chặng-3--humanai-design-pass)
 
 ## Chặng 4 · Dựng ba micro-prototype · 80 phút
 
